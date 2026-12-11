@@ -64,7 +64,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
     private static final String STATUS_BAR_CARRIER_KEY = "status_bar_carrier_key";
     private static final String CARRIER_NAME = "lockscreen_show_carrier";
     private static final String CUSTOM_CARRIER_LABEL = "lockscreen_show_custom_carrier_text";
-    private static final String DYNAMIC_ISLAND = "status_bar_dynamic_island";
     private static final String KEY_HEADS_UP_DROP = "mist_heads_up_drop_enabled";
     private static final String LOGO_ENABLED = "status_bar_logo";
     private static final String LOGO_POSITION = "status_bar_logo_position";
@@ -116,7 +115,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
     private SystemSettingListPreference mCarrierMode;
     private Preference mCustomCarrierTextPref;
-    private Preference mDynamicIsland;
     private String mCustomCarrierText;
 
     @Override
@@ -147,11 +145,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
         Preference headsUpDrop = findPreference(KEY_HEADS_UP_DROP);
         if (headsUpDrop != null) {
             headsUpDrop.setOnPreferenceChangeListener(this);
-        }
-
-        mDynamicIsland = findPreference(DYNAMIC_ISLAND);
-        if (mDynamicIsland != null) {
-            mDynamicIsland.setVisible(DeviceUtils.hasCenteredCutout(context));
         }
 
         mQuickPulldown =
@@ -587,10 +580,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
                     if (!TelephonyUtils.isVoiceCapable(context)) {
                         keys.add(CARRIER_NAME);
                         keys.add(CUSTOM_CARRIER_LABEL);
-                    }
-
-                    if (!DeviceUtils.hasCenteredCutout(context)) {
-                        keys.add(DYNAMIC_ISLAND);
                     }
 
                     return keys;
